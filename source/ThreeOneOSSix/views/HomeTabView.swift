@@ -14,14 +14,14 @@ struct HomeTabView: View {
                         Text("WELCOME TO")
                             .font(.system(size: 10, weight: .bold, design: .rounded))
                             .tracking(1.7)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.crispWhite.opacity(0.64))
                         Text("NOX ERIK")
                             .font(.system(size: 34, weight: .black, design: .rounded))
                             .tracking(3)
-                            .foregroundStyle(Color.primary)
+                            .foregroundStyle(AppTheme.crispWhite)
                         Text("Your control center")
                             .font(.system(size: 14))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.crispWhite.opacity(0.64))
                     }
                     Spacer()
                     Button {
@@ -31,10 +31,11 @@ struct HomeTabView: View {
                             .font(.system(size: 17, weight: .semibold))
                             .foregroundStyle(AppTheme.accent)
                             .frame(width: 44, height: 44)
-                            .background(.regularMaterial, in: Circle())
-                            .overlay(Circle().stroke(.white.opacity(0.9), lineWidth: 1))
+                            .background(AppTheme.carbon, in: Circle())
+                            .overlay(Circle().strokeBorder(AppTheme.crispWhite.opacity(0.55), lineWidth: 1))
+                            .shadow(color: AppTheme.accent.opacity(0.24), radius: 12, y: 5)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(GlossyButtonStyle(cornerRadius: 24))
                     .accessibilityLabel("Notifications")
                 }
                 .padding(.top, 14)
@@ -71,27 +72,34 @@ struct HomeTabView: View {
                         .foregroundStyle(.white)
                         .padding(.horizontal, 16)
                         .frame(maxWidth: .infinity, minHeight: 66)
-                        .background(AppTheme.accent, in: RoundedRectangle(cornerRadius: 17))
+                        .background(
+                            LinearGradient(
+                                colors: [AppTheme.accentHighlight, AppTheme.accent, Color(red: 0.52, green: 0.02, blue: 0.08)],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ),
+                            in: RoundedRectangle(cornerRadius: 17, style: .continuous)
+                        )
+                        .overlay(RoundedRectangle(cornerRadius: 17).strokeBorder(.white.opacity(0.42), lineWidth: 1))
                     }
-                    .buttonStyle(.plain)
+                        .buttonStyle(GlossyButtonStyle())
 
-                }
-                .padding(18)
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 24).stroke(.white.opacity(0.9), lineWidth: 1))
-                .shadow(color: .black.opacity(0.06), radius: 20, y: 10)
+                    }
+                    .padding(18)
+                    .foregroundStyle(AppTheme.crispWhite)
+                    .glossySurface(cornerRadius: 24)
 
                 HStack(spacing: 10) {
                     Image(systemName: "checkmark.shield.fill")
-                        .foregroundStyle(Color.green)
+                        .foregroundStyle(AppTheme.accentHighlight)
                     Text("NOX ERIK sẵn sàng")
                         .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.crispWhite.opacity(0.66))
                     Spacer()
                     Text("ONLINE")
                         .font(.system(size: 9, weight: .bold, design: .rounded))
                         .tracking(0.8)
-                        .foregroundStyle(Color.green)
+                        .foregroundStyle(AppTheme.accentHighlight)
                 }
                 .padding(.horizontal, 4)
                 Spacer(minLength: 24)
@@ -113,7 +121,8 @@ struct HomeTabView: View {
     }
 
     private func launchFreeFire() {
-        guard let url = URL(string: "freefirevn://") else {
+        guard let scheme = GameTarget.freeFireVN.schemes.first,
+              let url = URL(string: scheme) else {
             launchFailed("Liên kết mở ứng dụng không hợp lệ.")
             return
         }
@@ -140,13 +149,17 @@ struct NotificationListView: View {
         NavigationStack {
             List {
                 Label("Hệ thống NOX ERIK sẵn sàng", systemImage: "checkmark.circle.fill")
+                    .listRowBackground(Color.clear)
                 Label("Chào mừng bạn đến với NOX ERIK", systemImage: "sparkles")
+                    .listRowBackground(Color.clear)
             }
             .scrollContentBackground(.hidden)
             .background(NOXBackgroundView())
             .navigationTitle("Thông báo")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarColorScheme(.dark, for: .navigationBar)
+            .tint(AppTheme.accentHighlight)
         }
-        .preferredColorScheme(.light)
+        .preferredColorScheme(.dark)
     }
 }

@@ -457,13 +457,15 @@ struct NotificationSheet: View {
             .background(NOXBackgroundView())
             .navigationTitle("Thông báo")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarColorScheme(.dark, for: .navigationBar)
+            .tint(AppTheme.accentHighlight)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Đóng") { dismiss() }
                 }
             }
         }
-        .preferredColorScheme(.light)
+        .preferredColorScheme(.dark)
     }
 
     private func notificationRow(icon: String, title: String, message: String, time: String, color: Color) -> some View {
@@ -477,11 +479,11 @@ struct NotificationSheet: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
                     .font(.system(size: 13, weight: .black, design: .rounded))
-                    .foregroundStyle(Color.primary)
+                    .foregroundStyle(AppTheme.crispWhite)
 
                 Text(message)
                     .font(.system(size: 11, weight: .medium, design: .rounded))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.crispWhite.opacity(0.68))
 
                 Text(time)
                     .font(.system(size: 9, weight: .semibold, design: .rounded))
@@ -489,8 +491,8 @@ struct NotificationSheet: View {
             }
         }
         .padding(12)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(.white.opacity(0.85), lineWidth: 1))
+        .foregroundStyle(AppTheme.crispWhite)
+        .glossySurface(cornerRadius: 16)
     }
 }
 

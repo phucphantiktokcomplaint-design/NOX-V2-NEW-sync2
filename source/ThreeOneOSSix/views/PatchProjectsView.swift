@@ -21,21 +21,7 @@ struct PatchProjectsView: View {
 
     private var itemsForSelectedGame: [PatchLibraryItem] {
         guard let selectedGame else { return [] }
-        return store.items
-            .filter { item in
-                let filename = item.packageURL.lastPathComponent.lowercased()
-                switch selectedGame {
-                case .freeFireTH:
-                    return ["(20)", "(21)", "(22)", "(23)", "(24)"].contains {
-                        filename.contains($0)
-                    }
-                case .freeFireVN:
-                    return ["aimbody", "aimlock", "aimbot", "antiban", "nhetam"].contains {
-                        filename.contains($0)
-                    }
-                }
-            }
-            .sorted { $0.packageURL.lastPathComponent < $1.packageURL.lastPathComponent }
+        return PatchCatalog.matchingFiles(for: selectedGame, in: store.items)
     }
 
     var body: some View {
@@ -100,12 +86,9 @@ struct PatchProjectsView: View {
                         .overlay(Circle().stroke(game.accentColor.opacity(0.7), lineWidth: 1.5))
 
                         VStack(alignment: .leading, spacing: 5) {
-                            Text(game.rawValue.uppercased())
+                            Text(game.displayName.uppercased())
                                 .font(.system(size: 17, weight: .black, design: .monospaced))
                                 .foregroundStyle(.white)
-                            Text(game.bundleID)
-                                .font(.system(size: 10, weight: .medium, design: .monospaced))
-                                .foregroundStyle(cyan.opacity(0.7))
                             Text("\(count(for: game)) TỆP CÓ SẴN")
                                 .font(.system(size: 9, weight: .bold, design: .monospaced))
                                 .foregroundStyle(green)
@@ -123,7 +106,7 @@ struct PatchProjectsView: View {
                 .buttonStyle(.plain)
             }
 
-            Text("Chọn Free Fire TH hoặc Free Fire VN để xem danh sách gói tệp tương ứng.")
+            Text("Chọn MOD FREE FIRE VN hoặc FREE FIRE VN để xem danh sách gói tệp tương ứng.")
                 .font(.system(size: 10, weight: .medium, design: .monospaced))
                 .foregroundStyle(.white.opacity(0.55))
                 .padding(.top, 4)
@@ -135,11 +118,10 @@ struct PatchProjectsView: View {
         let accent = game == .freeFireTH ? cyan : pink
 
         return VStack(alignment: .leading, spacing: 14) {
-            sectionHeader(game.rawValue.uppercased(), subtitle: "TỆP ĐÃ CÓ TRONG THƯ VIỆN")
+            sectionHeader(game.displayName.uppercased(), subtitle: "TỆP ĐÃ CÓ TRONG THƯ VIỆN")
             HStack {
                 Label("\(items.count) FILE", systemImage: "folder.fill")
                 Spacer()
-                Text(game.bundleID)
             }
             .font(.system(size: 9, weight: .bold, design: .monospaced))
             .foregroundStyle(accent)
@@ -173,7 +155,10 @@ struct PatchProjectsView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 8))
 
                         VStack(alignment: .leading, spacing: 5) {
-                            Text(brandedPatchName(item.project?.name ?? (item.isLocked ? "GÓI ĐÃ KHÓA" : "PATCH PACKAGE")))
+                            Text(
+                                PatchCatalog.category(for: item, game: selectedGame ?? .freeFireTH)?.displayName
+                                    ?? brandedPatchName(item.project?.name ?? (item.isLocked ? "GÓI ĐÃ KHÓA" : "PATCH PACKAGE"))
+                            )
                                 .font(.system(size: 9, weight: .medium, design: .monospaced))
                                 .foregroundStyle(item.isLocked ? .yellow : accent.opacity(0.8))
                         }
@@ -191,15 +176,7 @@ struct PatchProjectsView: View {
     }
 
     private func count(for game: GameTarget) -> Int {
-        let keys: [String]
-        switch game {
-        case .freeFireTH: keys = ["(20)", "(21)", "(22)", "(23)", "(24)"]
-        case .freeFireVN: keys = ["aimbody", "aimlock", "aimbot", "antiban", "nhetam"]
-        }
-        return store.items.filter { item in
-            let name = item.packageURL.lastPathComponent.lowercased()
-            return keys.contains { name.contains($0) }
-        }.count
+        PatchCatalog.matchingFiles(for: game, in: store.items).count
     }
 
     private func sectionHeader(_ title: String, subtitle: String) -> some View {

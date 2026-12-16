@@ -61,11 +61,11 @@ struct AdminTabView: View {
                 Text("NOX ERIK")
                     .font(.system(size: 19, weight: .black, design: .rounded))
                     .tracking(1.2)
-                    .foregroundStyle(Color.primary)
+                    .foregroundStyle(AppTheme.crispWhite)
                 Text("PHUC PHAN · CONTROL PANEL")
                     .font(.system(size: 9, weight: .bold, design: .rounded))
                     .tracking(0.7)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.crispWhite.opacity(0.62))
             }
             Spacer()
             Circle()
@@ -73,9 +73,7 @@ struct AdminTabView: View {
                 .frame(width: 9, height: 9)
         }
         .padding(18)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(.white.opacity(0.9), lineWidth: 1))
-        .shadow(color: AppTheme.accent.opacity(0.06), radius: 16, y: 7)
+        .glossySurface(cornerRadius: 24)
     }
 
     private var licenseCard: some View {
@@ -85,7 +83,7 @@ struct AdminTabView: View {
                 statusTile(
                     label: "STATUS",
                     value: licenseManager.isActive ? "ACTIVE" : "INACTIVE",
-                    tint: licenseManager.isActive ? .green : .orange,
+                    tint: licenseManager.isActive ? AppTheme.accentHighlight : .orange,
                     icon: licenseManager.isActive ? "checkmark.circle.fill" : "exclamationmark.circle.fill"
                 )
                 statusTile(
@@ -100,18 +98,16 @@ struct AdminTabView: View {
             } label: {
                 actionRow("License details", subtitle: "Xem trạng thái xác minh", icon: "info.circle")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(GlossyButtonStyle(cornerRadius: 15))
             Button {
                 sheet = .activation
             } label: {
                 actionRow("Nhập / đổi license", subtitle: "Xác minh với máy chủ", icon: "key.horizontal")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(GlossyButtonStyle(cornerRadius: 15))
         }
         .padding(17)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(.white.opacity(0.9), lineWidth: 1))
-        .shadow(color: AppTheme.accent.opacity(0.06), radius: 16, y: 7)
+        .glossySurface(cornerRadius: 24)
     }
 
     private var controlCard: some View {
@@ -122,19 +118,17 @@ struct AdminTabView: View {
             } label: {
                 actionRow("Xoá kích hoạt", subtitle: "Gỡ phiên license khỏi thiết bị", icon: "rectangle.portrait.and.arrow.right", tint: .orange)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(GlossyButtonStyle(tint: AppTheme.accent, cornerRadius: 15))
         }
         .padding(17)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(.white.opacity(0.9), lineWidth: 1))
-        .shadow(color: AppTheme.accent.opacity(0.06), radius: 16, y: 7)
+        .glossySurface(cornerRadius: 24)
     }
 
     private func sectionHeader(_ title: String, icon: String) -> some View {
         Label(title, systemImage: icon)
             .font(.system(size: 11, weight: .bold, design: .rounded))
             .tracking(0.8)
-            .foregroundStyle(AppTheme.accent)
+            .foregroundStyle(AppTheme.accentHighlight)
     }
 
     private func statusTile(label: String, value: String, tint: Color, icon: String) -> some View {
@@ -143,44 +137,45 @@ struct AdminTabView: View {
             Text(label)
                 .font(.system(size: 9, weight: .bold, design: .rounded))
                 .tracking(0.8)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.crispWhite.opacity(0.62))
             Text(value)
                 .font(.system(size: 13, weight: .bold, design: .rounded))
-                .foregroundStyle(Color.primary)
+                .foregroundStyle(AppTheme.crispWhite)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity, minHeight: 82, alignment: .leading)
         .padding(12)
-        .background(tint.opacity(0.07), in: RoundedRectangle(cornerRadius: 15))
+        .background(tint.opacity(0.18), in: RoundedRectangle(cornerRadius: 15))
+        .overlay(RoundedRectangle(cornerRadius: 15).strokeBorder(AppTheme.crispWhite.opacity(0.15), lineWidth: 0.8))
     }
 
     private func actionRow(_ title: String, subtitle: String, icon: String, tint: Color = AppTheme.accent) -> some View {
         HStack(spacing: 12) {
             Image(systemName: icon)
                 .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(tint)
+                .foregroundStyle(AppTheme.accentHighlight)
                 .frame(width: 38, height: 38)
-                .background(tint.opacity(0.09), in: RoundedRectangle(cornerRadius: 12))
+                .background(tint.opacity(0.22), in: RoundedRectangle(cornerRadius: 12))
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary)
-                Text(subtitle).font(.system(size: 10)).foregroundStyle(.secondary)
+                Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(AppTheme.crispWhite)
+                Text(subtitle).font(.system(size: 10)).foregroundStyle(AppTheme.crispWhite.opacity(0.62))
             }
             Spacer()
             Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(.tertiary)
         }
         .padding(10)
-        .background(.white.opacity(0.46), in: RoundedRectangle(cornerRadius: 15))
+        .glossySurface(cornerRadius: 15)
     }
 
     private func announcementCard(_ announcement: Announcement) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(announcement.title).font(.system(size: 14, weight: .bold))
-            Text(announcement.message).font(.system(size: 12)).foregroundStyle(.secondary)
+            Text(announcement.message).font(.system(size: 12)).foregroundStyle(AppTheme.crispWhite.opacity(0.70))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(15)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+        .glossySurface(cornerRadius: 18)
     }
 }
 
@@ -205,6 +200,6 @@ struct LicenseInfoView: View {
                 }
             }
         }
-        .preferredColorScheme(.light)
+        .preferredColorScheme(.dark)
     }
 }

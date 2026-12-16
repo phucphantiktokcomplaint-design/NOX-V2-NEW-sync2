@@ -3,12 +3,8 @@ import UIKit
 
 struct LicenseActivationView: View {
     @EnvironmentObject private var manager: LicenseManager
-    @Environment(\.openURL) private var openURL
     @State private var key = ""
     @FocusState private var keyFocused: Bool
-
-    private let supportNumber = "0964943392"
-    private let buyKeyURL = URL(string: "https://phuc-phan-store.vercel.app/")!
 
     var body: some View {
         ZStack {
@@ -21,17 +17,17 @@ struct LicenseActivationView: View {
                         Text("NOX ERIK")
                             .font(.system(size: 34, weight: .black, design: .rounded))
                             .tracking(5)
-                            .foregroundStyle(Color.primary)
+                            .foregroundStyle(AppTheme.crispWhite)
                         Text("ACTIVATE NOX ERIK KEY")
                             .font(.system(size: 10, weight: .bold, design: .rounded))
                             .tracking(2.5)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.crispWhite.opacity(0.64))
                     }
 
                     VStack(alignment: .leading, spacing: 18) {
                         HStack(spacing: 10) {
                             Image(systemName: "key.horizontal.fill")
-                                .foregroundStyle(AppTheme.accent)
+                                .foregroundStyle(AppTheme.accentHighlight)
                             TextField("Please Enter Key", text: $key)
                                 .textInputAutocapitalization(.characters)
                                 .autocorrectionDisabled()
@@ -42,16 +38,17 @@ struct LicenseActivationView: View {
                         }
                         .padding(.horizontal, 15)
                         .frame(height: 54)
-                        .background(.white.opacity(0.8), in: RoundedRectangle(cornerRadius: 15))
+                        .background(AppTheme.obsidian, in: RoundedRectangle(cornerRadius: 15))
                         .overlay {
                             RoundedRectangle(cornerRadius: 15)
-                                .stroke(Color.black.opacity(0.08), lineWidth: 1)
+                                .strokeBorder(AppTheme.crispWhite.opacity(0.38), lineWidth: 1)
                         }
+                        .foregroundStyle(AppTheme.crispWhite)
 
                         Toggle(isOn: $manager.rememberKey) {
                             Label("Ghi nhớ key trên thiết bị này", systemImage: "lock.shield")
                                 .font(.system(size: 13, weight: .medium))
-                                .foregroundStyle(Color.primary)
+                                .foregroundStyle(AppTheme.crispWhite)
                         }
                         .tint(AppTheme.accent)
 
@@ -67,9 +64,17 @@ struct LicenseActivationView: View {
                             .font(.system(size: 14, weight: .bold, design: .rounded))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity, minHeight: 52)
-                            .background(AppTheme.accent, in: RoundedRectangle(cornerRadius: 15))
+                            .background(
+                                LinearGradient(
+                                    colors: [AppTheme.accentHighlight, AppTheme.accent, Color(red: 0.52, green: 0.02, blue: 0.08)],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                in: RoundedRectangle(cornerRadius: 15, style: .continuous)
+                            )
+                            .overlay(RoundedRectangle(cornerRadius: 15).strokeBorder(.white.opacity(0.42), lineWidth: 1))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(GlossyButtonStyle(cornerRadius: 15))
                         .disabled(key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || manager.isBusy)
                         .opacity(key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.55 : 1)
 
@@ -78,38 +83,9 @@ struct LicenseActivationView: View {
                         }
                     }
                     .padding(22)
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 26, style: .continuous)
-                            .stroke(.white.opacity(0.9), lineWidth: 1)
-                    }
-                    .shadow(color: .black.opacity(0.07), radius: 24, y: 12)
+                    .foregroundStyle(AppTheme.crispWhite)
+                    .glossySurface(cornerRadius: 26)
 
-                    Button {
-                        guard let url = URL(string: "https://zalo.me/\(supportNumber)") else { return }
-                        openURL(url)
-                    } label: {
-                        Label("CONTACT ZALO SUPPORT · \(supportNumber)", systemImage: "message.fill")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(Color.primary)
-                            .padding(.horizontal, 18)
-                            .padding(.vertical, 12)
-                            .background(.regularMaterial, in: Capsule())
-                            .overlay(Capsule().stroke(.white.opacity(0.9), lineWidth: 1))
-                    }
-                    .buttonStyle(.plain)
-                    Button {
-                        openURL(buyKeyURL)
-                    } label: {
-                        Label("BUY NOX APP KEY", systemImage: "key.fill")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(Color.primary)
-                            .padding(.horizontal, 18)
-                            .padding(.vertical, 12)
-                            .background(.regularMaterial, in: Capsule())
-                            .overlay(Capsule().stroke(.white.opacity(0.9), lineWidth: 1))
-                    }
-                    .buttonStyle(.plain)
                     Spacer(minLength: 34)
                 }
                 .padding(.horizontal, 22)
@@ -133,11 +109,11 @@ struct LicenseActivationView: View {
                 .foregroundStyle(manager.isBusy ? AppTheme.accent : (isError ? Color.orange : Color.green))
             Text(message)
                 .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(Color.primary)
+                .foregroundStyle(AppTheme.crispWhite)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(12)
-        .background((isError ? Color.orange : Color.green).opacity(0.09), in: RoundedRectangle(cornerRadius: 13))
+        .background((isError ? Color.orange : AppTheme.accentHighlight).opacity(0.18), in: RoundedRectangle(cornerRadius: 13))
     }
 
     private func activate() {

@@ -186,8 +186,6 @@
 		3110A205 /* AdminTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3110A105; };
 		3110A206 /* LicenseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3110A106; };
 		3110A207 /* LicenseActivationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3110A107; };
-		A0D100000000000000000001 /* InfoMusicPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D100000000000000000002; };
-		A0D100000000000000000003 /* nhac.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = A0D100000000000000000004; };
 		A11CE002 /* Patches in Resources */ = {isa = PBXBuildFile; fileRef = A11CE001 /* Patches */; };
 /* End PBXBuildFile section */
 
@@ -203,8 +201,6 @@
 		3105A029 /* bad_query.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = bad_query.c; sourceTree = "<group>"; };
 		3105A030 /* mcm_bridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = mcm_bridge.m; sourceTree = "<group>"; };
 		3105A031 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A0D100000000000000000002 /* InfoMusicPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoMusicPlayer.swift; sourceTree = "<group>"; };
-		A0D100000000000000000004 /* nhac.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = nhac.mp4; sourceTree = "<group>"; };
 		3105A040 /* bad_query.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bad_query.h; sourceTree = "<group>"; };
 		3106W030 /* worse_query.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = worse_query.m; sourceTree = "<group>"; };
 		3106W031 /* worse_query.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = worse_query.h; sourceTree = "<group>"; };
@@ -423,9 +419,7 @@
 				3105A050 /* ThreeOneOSSix-Bridging-Header.h */,
 				3105A060 /* Info.plist */,
 				3105A020 /* App.swift */,
-				A0D100000000000000000002 /* InfoMusicPlayer.swift */,
 				3105A021 /* ContentView.swift */,
-				A0D100000000000000000004 /* nhac.mp4 */,
 				3105A403 /* exploit */,
 				3105A404 /* views */,
 				3105A405 /* helpers */,
@@ -722,7 +716,6 @@
 			files = (
 				3105A211,
 				3105A228,
-				A0D100000000000000000003 /* nhac.mp4 in Resources */,
 				A11CE002 /* Patches in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -735,7 +728,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				3105A200, 3105A201, 3105A203, 3105A204,
-				A0D100000000000000000001 /* InfoMusicPlayer.swift in Sources */,
 				3105A205, 3105A206, 3105A207, 3105A209,
 				3106W200,
 				3106W201,

@@ -3,10 +3,12 @@ import UIKit
 
 // MARK: - GAME TARGET
 enum GameTarget: String, CaseIterable, Identifiable {
-    case freeFireTH = "Free Fire TH"
-    case freeFireVN = "Free Fire VN"
+    case freeFireTH = "MOD FREE FIRE VN"
+    case freeFireVN = "FREE FIRE VN"
 
     var id: String { rawValue }
+    var displayName: String { rawValue }
+
     var bundleID: String {
         switch self {
         case .freeFireTH: return "com.dts.freefireth"
@@ -20,89 +22,131 @@ enum GameTarget: String, CaseIterable, Identifiable {
         }
     }
     var accentColor: Color {
-        self == .freeFireTH
-            ? Color(red: 0.0, green: 0.9, blue: 1.0)
-            : Color(red: 1.0, green: 0.2, blue: 0.4)
+        self == .freeFireTH ? AppTheme.accentHighlight : AppTheme.accent
     }
     var subtitle: String {
-        self == .freeFireTH ? "GLOBAL_SEVER // TH" : "VIETNAM_SERVER // VN"
+        self == .freeFireTH ? "MOD_SERVER // VN" : "VIETNAM_SERVER // VN"
     }
 }
 
 // MARK: - PATCH CATEGORY
 enum PatchCategory: String, CaseIterable, Identifiable {
-    case aimBody = "AimBody"
-    case aimLock = "AimLock"
-    case aimBot = "AimBot"
-    case antiban = "Antiban"
-    case nheTam = "Nhẹ Tâm"
-    case other = "Khác"
+    case modAoNgu = "MOD ÁO NGỦ"
+    case modBDHong = "MOD BĐ HỒNG"
+    case modTCNeon = "MOD TC NEON"
+    case modThanhPhong = "MOD THÁNH PHỒNG"
+    case modTho = "MOD THỎ"
+    case modTVCM2 = "MOD TVCM2"
+    case optimize1 = "TỐI ƯU 1"
+    case optimize2 = "TỐI ƯU 2"
+    case optimize3 = "TỐI ƯU 3"
+    case optimize4 = "TỐI ƯU 4"
+    case optimize5 = "TỐI ƯU 5"
+    case optimize6 = "TỐI ƯU 6"
+    case other = "OTHER PATCH"
 
     var id: String { rawValue }
-    var displayName: String { rawValue.uppercased() }
-    func displayName(for game: GameTarget) -> String {
-        guard game == .freeFireTH else { return displayName }
-        switch self {
-        case .aimBot, .nheTam:
-            return "NHẸ TÂM"
-        case .other:
-            return "SENSI ĐỊNH VỊ"
-        default:
-            return displayName
-        }
-    }
+    var displayName: String { rawValue }
+    func displayName(for game: GameTarget) -> String { displayName }
 
     var icon: String {
         switch self {
-        case .aimBody: return "figure.walk.motion"
-        case .aimLock: return "scope"
-        case .aimBot: return "target"
-        case .antiban: return "shield.checkerboard"
-        case .nheTam: return "battery.100.bolt"
+        case .modAoNgu: return "tshirt"
+        case .modBDHong: return "heart.fill"
+        case .modTCNeon: return "sparkles"
+        case .modThanhPhong: return "wind"
+        case .modTho: return "hare.fill"
+        case .modTVCM2: return "tv"
+        case .optimize1, .optimize2, .optimize3, .optimize4, .optimize5, .optimize6:
+            return "speedometer"
         case .other: return "shippingbox"
         }
     }
     var color: Color {
         switch self {
-        case .aimBody: return Color(red: 0.6, green: 0.2, blue: 1.0)
-        case .aimLock: return Color(red: 1.0, green: 0.8, blue: 0.0)
-        case .aimBot: return Color(red: 1.0, green: 0.35, blue: 0.15)
-        case .antiban: return Color(red: 0.2, green: 1.0, blue: 0.4)
-        case .nheTam: return Color(red: 0.0, green: 0.9, blue: 1.0)
-        case .other: return Color(red: 0.6, green: 0.6, blue: 0.7)
+        case .modAoNgu: return AppTheme.accent
+        case .modBDHong: return AppTheme.accentHighlight
+        case .modTCNeon: return AppTheme.crispWhite
+        case .modThanhPhong: return Color(red: 0.72, green: 0.75, blue: 0.80)
+        case .modTho: return AppTheme.accentHighlight
+        case .modTVCM2: return AppTheme.crispWhite
+        case .optimize1, .optimize2, .optimize3, .optimize4, .optimize5, .optimize6:
+            return AppTheme.accent
+        case .other: return Color(red: 0.72, green: 0.75, blue: 0.80)
         }
     }
-    var detail: String {
-        switch self {
-        case .aimBody: return "AIMBODY MODULE"
-        case .aimLock: return "AIMLOCK MODULE"
-        case .aimBot: return "AIMBOT MODULE"
-        case .antiban: return "ANTIBAN MODULE"
-        case .nheTam: return "NHE TAM MODULE"
-        case .other: return "OTHER PATCH FILES"
+    func detail(for game: GameTarget) -> String {
+        game == .freeFireTH ? "MOD PATCH FILE" : "OPTIMIZATION PATCH FILE"
+    }
+}
+
+private struct PatchDefinition {
+    let game: GameTarget
+    let filename: String
+    let category: PatchCategory
+}
+
+enum PatchCatalog {
+    private static let definitions: [PatchDefinition] = [
+        PatchDefinition(game: .freeFireTH, filename: "MOD ÁO NGỦ.3105", category: .modAoNgu),
+        PatchDefinition(game: .freeFireTH, filename: "MOD BĐ HỒNG.3105", category: .modBDHong),
+        PatchDefinition(game: .freeFireTH, filename: "MOD TC NEON.3105", category: .modTCNeon),
+        PatchDefinition(game: .freeFireTH, filename: "MOD THÁNH PHỒNG.3105", category: .modThanhPhong),
+        PatchDefinition(game: .freeFireTH, filename: "MOD THỎ.3105", category: .modTho),
+        PatchDefinition(game: .freeFireTH, filename: "MOD TVCM2.3105", category: .modTVCM2),
+        PatchDefinition(game: .freeFireVN, filename: "PHUC PHAN (1).3105", category: .optimize1),
+        PatchDefinition(game: .freeFireVN, filename: "PHUC PHAN (2).3105", category: .optimize2),
+        PatchDefinition(game: .freeFireVN, filename: "PHUC PHAN (3).3105", category: .optimize3),
+        PatchDefinition(game: .freeFireVN, filename: "PHUC PHAN (4).3105", category: .optimize4),
+        PatchDefinition(game: .freeFireVN, filename: "PHUC PHAN (5).3105", category: .optimize5),
+        PatchDefinition(game: .freeFireVN, filename: "PHUC PHAN (6).3105", category: .optimize6)
+    ]
+
+    static func categories(for game: GameTarget) -> [PatchCategory] {
+        definitions.filter { $0.game == game }.map(\.category)
+    }
+
+    static func matchingFiles(for game: GameTarget, in items: [PatchLibraryItem]) -> [PatchLibraryItem] {
+        definitions.filter { $0.game == game }.compactMap { definition in
+            items.first { item in
+                item.packageURL.lastPathComponent.compare(
+                    definition.filename,
+                    options: [.caseInsensitive]
+                ) == .orderedSame
+            }
         }
     }
 
-    func detail(for game: GameTarget) -> String {
-        guard game == .freeFireTH else { return detail }
-        switch self {
-        case .aimBot, .nheTam:
-            return "NHẸ TÂM"
-        case .other:
-            return "NHẸ TÂM + ĐỊNH VỊ MODULE"
-        default:
-            return detail
+    static func items(for game: GameTarget, in items: [PatchLibraryItem]) -> [PatchLibraryItem] {
+        definitions.filter { $0.game == game }.compactMap { definition in
+            items.first { item in
+                item.project?.allBundleIdentifiers.contains(game.bundleID) == true
+                    && item.packageURL.lastPathComponent.compare(
+                        definition.filename,
+                        options: [.caseInsensitive]
+                    ) == .orderedSame
+            }
         }
+    }
+
+    static func category(for item: PatchLibraryItem, game: GameTarget) -> PatchCategory? {
+        definitions.first { definition in
+            definition.game == game
+                && item.packageURL.lastPathComponent.compare(
+                    definition.filename,
+                    options: [.caseInsensitive]
+                ) == .orderedSame
+        }?.category
     }
 }
 
 private enum RobotTheme {
     static let bg = Color.clear
-    static let panel = Color.white.opacity(0.84)
-    static let border = Color(red: 0.42, green: 0.24, blue: 0.72).opacity(0.13)
-    static let neonCyan = Color(red: 0.49, green: 0.20, blue: 0.86)
-    static let neonRed = Color(red: 0.84, green: 0.30, blue: 0.35)
-    static let neonGreen = Color(red: 0.16, green: 0.58, blue: 0.38)
+    static let panel = Color(red: 0.055, green: 0.06, blue: 0.075)
+    static let border = AppTheme.crispWhite.opacity(0.22)
+    static let neonCyan = AppTheme.accentHighlight
+    static let neonRed = AppTheme.accent
+    static let neonGreen = AppTheme.crispWhite
     static let textSub = Color.secondary
     static func mono(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
         .system(size: size, weight: weight, design: .monospaced)
@@ -153,14 +197,13 @@ struct PatchTabView: View {
 
     private var gameItems: [PatchLibraryItem] {
         guard let game = selectedGame else { return [] }
-        return patchStore.items.filter { item in
-            item.project?.allBundleIdentifiers.contains(game.bundleID) == true
-        }
+        return PatchCatalog.items(for: game, in: patchStore.items)
     }
 
     private var visibleItems: [PatchLibraryItem] {
         guard let selected = selectedCategory else { return gameItems }
-        return gameItems.filter { category(for: $0) == selected }
+        guard let game = selectedGame else { return [] }
+        return gameItems.filter { category(for: $0, game: game) == selected }
     }
 
     private var activeCount: Int { gameItems.filter { appliedIDs.contains($0.id) }.count }
@@ -200,7 +243,7 @@ struct PatchTabView: View {
                 bottomActionBar
             }
         }
-        .preferredColorScheme(.light)
+        .preferredColorScheme(.dark)
         .sheet(isPresented: $showLogs) { logsSheet }
         .sheet(isPresented: $showFiles) { filesSheet }
         .alert("KHÔI PHỤC TẤT CẢ PATCH?", isPresented: $showDisableAllAlert) {
@@ -249,7 +292,8 @@ struct PatchTabView: View {
             .padding(.vertical, 6)
             .background(RobotTheme.panel)
             .clipShape(Capsule())
-            .overlay(Capsule().stroke(RobotTheme.border, lineWidth: 1))
+            .overlay(Capsule().strokeBorder(RobotTheme.border, lineWidth: 1))
+            .shadow(color: AppTheme.accent.opacity(0.12), radius: 12, y: 5)
         }
     }
 
@@ -372,7 +416,7 @@ struct PatchTabView: View {
     }
 
     private func gameCard(_ game: GameTarget) -> some View {
-        let count = patchStore.items.filter { $0.project?.allBundleIdentifiers.contains(game.bundleID) == true }.count
+        let count = PatchCatalog.items(for: game, in: patchStore.items).count
         return HStack(spacing: 16) {
             Image("NOXERIKRound")
                 .resizable()
@@ -382,8 +426,7 @@ struct PatchTabView: View {
             .overlay(Circle().stroke(game.accentColor.opacity(0.7), lineWidth: 1.5))
 
             VStack(alignment: .leading, spacing: 6) {
-                Text(game.rawValue.uppercased()).font(RobotTheme.mono(17, weight: .black)).foregroundStyle(Color.primary)
-                Text(game.bundleID).font(RobotTheme.mono(10)).foregroundStyle(RobotTheme.textSub)
+                Text(game.displayName.uppercased()).font(RobotTheme.mono(17, weight: .black)).foregroundStyle(AppTheme.crispWhite)
                 Text("\(count) PATCH PACKAGES")
                     .font(RobotTheme.mono(9, weight: .bold))
                     .foregroundStyle(game.accentColor)
@@ -395,8 +438,14 @@ struct PatchTabView: View {
         .frame(minHeight: 100)
         .background(RobotTheme.panel)
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(game.accentColor.opacity(0.22), lineWidth: 1))
-        .shadow(color: game.accentColor.opacity(0.08), radius: 16, y: 7)
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(AppTheme.crispWhite.opacity(0.28), lineWidth: 1))
+        .overlay(alignment: .top) {
+            RoundedRectangle(cornerRadius: 23, style: .continuous)
+                .fill(LinearGradient(colors: [.white.opacity(0.14), .clear], startPoint: .top, endPoint: .bottom))
+                .frame(height: 32)
+                .allowsHitTesting(false)
+        }
+        .shadow(color: game.accentColor.opacity(0.22), radius: 16, y: 7)
     }
 
     // MARK: CATEGORY SELECTION
@@ -421,12 +470,13 @@ struct PatchTabView: View {
     }
 
     private func categories(for game: GameTarget) -> [PatchCategory] {
-        let available = Set(gameItems.map { category(for: $0) })
-        return PatchCategory.allCases.filter { available.contains($0) }
+        PatchCatalog.categories(for: game).filter { category in
+            gameItems.contains { category(for: $0, game: game) == category }
+        }
     }
 
     private func categoryCard(_ category: PatchCategory, game: GameTarget) -> some View {
-        let items = gameItems.filter { self.category(for: $0) == category }
+        let items = gameItems.filter { self.category(for: $0, game: game) == category }
         let isActive = items.contains { appliedIDs.contains($0.id) }
         return VStack(alignment: .leading, spacing: 14) {
             HStack {
@@ -446,10 +496,16 @@ struct PatchTabView: View {
         }
         .padding(15)
         .frame(minHeight: 135)
-        .background(isActive ? category.color.opacity(0.08) : RobotTheme.panel)
+        .background(isActive ? category.color.opacity(0.18) : RobotTheme.panel)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(category.color.opacity(isActive ? 0.55 : 0.20), lineWidth: isActive ? 1.5 : 1))
-        .shadow(color: category.color.opacity(isActive ? 0.12 : 0.045), radius: 14, y: 6)
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(category.color.opacity(isActive ? 0.80 : 0.40), lineWidth: isActive ? 1.5 : 1))
+        .overlay(alignment: .top) {
+            RoundedRectangle(cornerRadius: 21, style: .continuous)
+                .fill(LinearGradient(colors: [.white.opacity(0.13), .clear], startPoint: .top, endPoint: .bottom))
+                .frame(height: 28)
+                .allowsHitTesting(false)
+        }
+        .shadow(color: category.color.opacity(isActive ? 0.23 : 0.10), radius: 14, y: 6)
     }
 
     // MARK: PATCH LIST
@@ -484,9 +540,10 @@ struct PatchTabView: View {
     }
 
     private func patchCard(_ item: PatchLibraryItem) -> some View {
-        let category = self.category(for: item)
+        let game = selectedGame ?? .freeFireTH
+        let category = self.category(for: item, game: game) ?? .other
         let isApplied = appliedIDs.contains(item.id)
-        let title = patchDisplayName(item, game: selectedGame ?? .freeFireTH)
+        let title = patchDisplayName(item, game: game)
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Circle().fill(isApplied ? RobotTheme.neonGreen : RobotTheme.textSub).frame(width: 9, height: 9)
@@ -499,7 +556,7 @@ struct PatchTabView: View {
                     set: { setPatchApplied($0, item: item) }
                 ))
                 .labelsHidden()
-                .tint(RobotTheme.neonGreen)
+                .tint(AppTheme.accent)
                 .scaleEffect(0.82)
                 .disabled(busy || item.project == nil)
             }
@@ -518,10 +575,16 @@ struct PatchTabView: View {
         }
         .padding(13)
         .frame(maxWidth: .infinity, minHeight: 125, alignment: .leading)
-        .background(isApplied ? category.color.opacity(0.08) : RobotTheme.panel)
+        .background(isApplied ? category.color.opacity(0.18) : RobotTheme.panel)
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(isApplied ? category.color.opacity(0.55) : RobotTheme.border, lineWidth: isApplied ? 1.5 : 1))
-        .shadow(color: category.color.opacity(isApplied ? 0.12 : 0.035), radius: 12, y: 5)
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(isApplied ? category.color.opacity(0.80) : RobotTheme.border, lineWidth: isApplied ? 1.5 : 1))
+        .overlay(alignment: .top) {
+            RoundedRectangle(cornerRadius: 19, style: .continuous)
+                .fill(LinearGradient(colors: [.white.opacity(0.12), .clear], startPoint: .top, endPoint: .bottom))
+                .frame(height: 24)
+                .allowsHitTesting(false)
+        }
+        .shadow(color: category.color.opacity(isApplied ? 0.23 : 0.08), radius: 12, y: 5)
     }
 
     // MARK: NAVIGATION
@@ -544,7 +607,7 @@ struct PatchTabView: View {
             }
             .buttonStyle(RobotButtonStyle())
             VStack(alignment: .leading, spacing: 2) {
-                if let game { Text(game.rawValue.uppercased()).font(RobotTheme.mono(9, weight: .bold)).foregroundStyle(RobotTheme.textSub) }
+                if let game { Text(game.displayName.uppercased()).font(RobotTheme.mono(9, weight: .bold)).foregroundStyle(RobotTheme.textSub) }
                 Text(category.map { value in
                     if let game { return value.displayName(for: game) }
                     return value.displayName
@@ -567,16 +630,6 @@ struct PatchTabView: View {
     }
 
     // MARK: PATCH ENGINE CONNECTION
-    private func category(for item: PatchLibraryItem) -> PatchCategory {
-        let name = (item.project?.name ?? item.packageURL.lastPathComponent).lowercased()
-        if name.contains("aimbody") || name.contains("body") { return .aimBody }
-        if name.contains("aimlock") { return .aimLock }
-        if name.contains("aimbot") { return .aimBot }
-        if name.contains("antiban") { return .antiban }
-        if name.contains("nhẹ tâm") || name.contains("nhe tam") || name.contains("nhetam") { return .nheTam }
-        return .other
-    }
-
     private func brandedPatchName(_ name: String) -> String {
         name.replacingOccurrences(
             of: "(?i)minh\\s*duc",
@@ -585,30 +638,16 @@ struct PatchTabView: View {
         )
     }
 
-    private func isNheTamDinhViPatch(_ item: PatchLibraryItem) -> Bool {
-        let name = item.project?.name ?? item.packageURL.deletingPathExtension().lastPathComponent
-        return name.localizedCaseInsensitiveContains("OGIOS File (24)")
+    private func category(for item: PatchLibraryItem, game: GameTarget) -> PatchCategory? {
+        PatchCatalog.category(for: item, game: game)
     }
 
     private func patchDisplayName(_ item: PatchLibraryItem, game: GameTarget) -> String {
-        let category = self.category(for: item)
-        if game == .freeFireTH {
-            switch category {
-            case .aimBot, .nheTam:
-                return "NHẸ TÂM"
-            case .other where isNheTamDinhViPatch(item):
-                return "Sensi Định Vị"
-            default:
-                break
-            }
-        }
-        return brandedPatchName(item.project?.name ?? item.packageURL.deletingPathExtension().lastPathComponent)
+        PatchCatalog.category(for: item, game: game)?.displayName
+            ?? brandedPatchName(item.packageURL.deletingPathExtension().lastPathComponent)
     }
 
     private func filesDisplayName(_ item: PatchLibraryItem, game: GameTarget) -> String {
-        if game == .freeFireTH && isNheTamDinhViPatch(item) {
-            return "Nhẹ Tâm Định Vị"
-        }
         return patchDisplayName(item, game: game)
     }
 
@@ -735,26 +774,26 @@ struct PatchTabView: View {
                 }
             }
             .navigationTitle("SYSTEM LOGS")
-            .preferredColorScheme(.light)
+            .preferredColorScheme(.dark)
         }
     }
 
     private var filesSheet: some View {
         NavigationStack {
             List {
-                Section("FREE FIRE TH") {
-                    ForEach(patchStore.items.filter { $0.project?.allBundleIdentifiers.contains(GameTarget.freeFireTH.bundleID) == true }) { item in
+                Section("MOD FREE FIRE VN") {
+                    ForEach(PatchCatalog.items(for: .freeFireTH, in: patchStore.items)) { item in
                         Text(filesDisplayName(item, game: .freeFireTH)).font(RobotTheme.mono(11))
                     }
                 }
                 Section("FREE FIRE VN") {
-                    ForEach(patchStore.items.filter { $0.project?.allBundleIdentifiers.contains(GameTarget.freeFireVN.bundleID) == true }) { item in
+                    ForEach(PatchCatalog.items(for: .freeFireVN, in: patchStore.items)) { item in
                         Text(patchDisplayName(item, game: .freeFireVN)).font(RobotTheme.mono(11))
                     }
                 }
             }
             .navigationTitle("PATCH LIBRARY")
-            .preferredColorScheme(.light)
+            .preferredColorScheme(.dark)
         }
     }
 }
@@ -781,7 +820,7 @@ struct CyberGrid: View {
                     path.addLine(to: CGPoint(x: geo.size.width, y: y))
                 }
             }
-            .stroke(RobotTheme.neonCyan.opacity(0.05), lineWidth: 1)
+            .stroke(AppTheme.accent.opacity(0.10), lineWidth: 1)
         }
         .ignoresSafeArea()
         .allowsHitTesting(false)
@@ -791,8 +830,14 @@ struct CyberGrid: View {
 struct RobotButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .scaleEffect(configuration.isPressed ? 0.955 : 1)
+            .shadow(color: RobotTheme.neonRed.opacity(configuration.isPressed ? 0.30 : 0.14), radius: configuration.isPressed ? 7 : 12, y: 4)
             .brightness(configuration.isPressed ? 0.08 : 0)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .overlay {
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .strokeBorder(.white.opacity(configuration.isPressed ? 0.45 : 0.16), lineWidth: 0.8)
+                    .allowsHitTesting(false)
+            }
+            .animation(.spring(response: 0.28, dampingFraction: 0.68), value: configuration.isPressed)
     }
 }

@@ -148,9 +148,6 @@ struct ThreeOneOSSixApp: App {
                 if isActive { appState.detectSupport() }
             }
             .onChange(of: scenePhase) { phase in
-                if phase != .active {
-                    InfoMusicPlayer.shared.setEnabled(false)
-                }
                 guard phase == .active, licenseManager.isActive else { return }
                 appState.detectSupport()
             }
@@ -158,7 +155,10 @@ struct ThreeOneOSSixApp: App {
                 guard url.scheme?.caseInsensitiveCompare("nox") != .orderedSame else { return }
                 patchDraftCoordinator.presentImport(url)
             }
-            .preferredColorScheme(.light)
+            .preferredColorScheme(.dark)
+            .tint(AppTheme.accent)
+            .animation(.easeInOut(duration: 0.42), value: didFinishSplash)
+            .animation(.easeInOut(duration: 0.28), value: licenseManager.isActive)
         }
     }
 }
@@ -184,45 +184,51 @@ private struct NOXSplashView: View {
                     Text("NOX ERIK")
                         .font(.system(size: 42, weight: .black, design: .rounded))
                         .tracking(7)
-                        .foregroundStyle(Color.primary)
+                        .foregroundStyle(AppTheme.crispWhite)
                 }
                 VStack(spacing: 9) {
                     GeometryReader { proxy in
                         ZStack(alignment: .leading) {
-                            Capsule().fill(AppTheme.accent.opacity(0.12))
+                            Capsule().fill(Color.white.opacity(0.12))
                             Capsule()
                                 .fill(
                                     LinearGradient(
-                                        colors: [AppTheme.accent.opacity(0.7), AppTheme.accent, Color(red: 0.72, green: 0.36, blue: 0.98)],
+                                        colors: [AppTheme.accent, AppTheme.accentHighlight, AppTheme.crispWhite],
                                         startPoint: .leading,
                                         endPoint: .trailing
                                     )
                                 )
                                 .frame(width: max(8, proxy.size.width * progress))
+                            Capsule()
+                                .fill(LinearGradient(colors: [.white.opacity(0.36), .clear], startPoint: .top, endPoint: .bottom))
+                                .frame(height: 3)
+                                .frame(maxHeight: .infinity, alignment: .top)
+                                .allowsHitTesting(false)
                         }
+                        .clipShape(Capsule())
+                        .overlay(Capsule().strokeBorder(.white.opacity(0.38), lineWidth: 0.8))
+                        .shadow(color: AppTheme.accent.opacity(0.40), radius: 9, y: 2)
                     }
                     .frame(width: 230, height: 9)
                     .animation(.easeInOut(duration: 0.55), value: progress)
                     HStack {
                         Text(licenseManager.isBusy ? "VERIFYING LICENSE" : "INITIALIZING NOX ERIK")
                             .tracking(1.4)
-                        Spacer()
-                        Text("\(Int(progress * 100))%")
-                            .monospacedDigit()
                     }
                     .font(.system(size: 9, weight: .bold, design: .rounded))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.crispWhite.opacity(0.78))
                     .frame(width: 230)
+                    Text("\(Int(progress * 100))%")
+                    .font(.system(size: 24, weight: .black, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(AppTheme.crispWhite)
+                    .shadow(color: AppTheme.accent.opacity(0.52), radius: 10, y: 2)
                 }
                 .padding(.top, 10)
             }
             .padding(34)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: 30, style: .continuous)
-                    .stroke(.white.opacity(0.85), lineWidth: 1)
-            }
-            .shadow(color: .black.opacity(0.08), radius: 28, y: 14)
+            .foregroundStyle(AppTheme.crispWhite)
+            .glossySurface(cornerRadius: 30)
         }
         .onAppear {
             guard !reduceMotion else { return }
